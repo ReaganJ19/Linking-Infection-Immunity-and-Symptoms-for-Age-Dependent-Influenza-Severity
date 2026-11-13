@@ -236,7 +236,7 @@ ke = 2.48e3
 Se = np.mean(data[data['Day_c']==0]['CD8'])*.012
 k6 = 110
 
-def ODE_model(y,t, kf, beta, delta_2, p,  bm, km,  r,  q, qm, df,  bt1, dt,   a,  e, dw):
+def ODE_model(y,t, kf, beta, delta_2, p,  bm, km,  r,  q1, q2, df,  bt1, dt,   a,  e, dw):
 
     V,T, F, M,E,W,U,I = y
 
@@ -246,7 +246,7 @@ def ODE_model(y,t, kf, beta, delta_2, p,  bm, km,  r,  q, qm, df,  bt1, dt,   a,
     dV = p*I*(1-R) - c*V
 
     dT = bt1*M*sum1- dt*(T - bt2*M)
-    dF = q*I + qm*M - df*F
+    dF = q1*I + q2*M - df*F
     dM =  bm*(I)/(km +I) -dm*(M-Sm)
     dE = Se+ r*E*V/(ke+V) - de*E
     dW = 100*e*(1-X) - dw*W
@@ -298,13 +298,13 @@ output_VI = DE_Generalized(ODE_model,                            # ODE model
                                   plot_cost_hist=False,                # Plots cost hist               # Provides names for each ODE equation
                                   show_usage=False)   
 VI_results = DE_Results(output_VI, ODE_model,Y0, unique_times, bounds, # Parameter transformations
-                               param_names= ['kf','beta', 'delta_2', 'p', 'bm', 'km',  'r' ,  'q', 'qm', 'df',  'bt1',  'dt', 'a', 'e','dw'],              # Parameter names
+                               param_names= ['kf','beta', 'delta_2', 'p', 'bm', 'km',  'r' ,  'q1', 'q2', 'df',  'bt1',  'dt', 'a', 'e','dw'],              # Parameter names
                                show_usage=False)  
 
 
 param_table = pd.DataFrame(VI_results['Parameter Table'])
 
 param_range = pd.DataFrame(VI_results["Bootstrap ODE Parameter Estimates"])
-param_range.columns = ['kf','beta', 'delta_2', 'p', 'bm', 'km',  'r' ,  'q', 'qm', 'df',  'bt1',  'dt', 'a', 'e','dw']  
+param_range.columns = ['kf','beta', 'delta_2', 'p', 'bm', 'km',  'r' ,  'q1', 'q2', 'df',  'bt1',  'dt', 'a', 'e','dw']  
 param_range.to_csv('aged_param_result.csv', index= False)
 param_table.to_csv('aged_CI.csv', index = False)
