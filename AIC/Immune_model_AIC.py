@@ -8,7 +8,7 @@ from collections import Counter
 #input age and model version, this runs for the immune response models only 
 
 def M3(y,t, kf, beta, delta, delta_2, p, c, Sm, bm, km, dm, r, ke, de, q1, q2, df,  bt1, dt, bt2,  a, Se):
-    U, I, V, M, E, F, T, W = y
+    U, I, V, M, E, F, T = y
 
     sum1 = T + V/(a+V)
     R = F/(kf+F) 
@@ -27,7 +27,7 @@ def M3(y,t, kf, beta, delta, delta_2, p, c, Sm, bm, km, dm, r, ke, de, q1, q2, d
     return dydt
 
 def M2(y,t, kf, beta, delta, delta_2, p, c, Sm, bm, km, dm, r, ke, de, q1, q2, df,  bt1, dt, bt2,  a1, a2, Se):
-    U, I, V, M, E, F, T, W = y
+    U, I, V, M, E, F, T = y
 
     sum1 = a1*T + V/(a2+V)
     R = F/(kf+F) 
