@@ -82,4 +82,4 @@ fit = pd.DataFrame({'NRMSE': optimized1.fun}, index = [0])
 
 young_weight_param = pd.concat([fit, result], axis = 0)
 
-young_weight_param.to_csv('Param_fit_young_dM1.csv', index = False) 
+young_weight_param.to_csv('Param_fit_young_wM1.csv', index = False) 
