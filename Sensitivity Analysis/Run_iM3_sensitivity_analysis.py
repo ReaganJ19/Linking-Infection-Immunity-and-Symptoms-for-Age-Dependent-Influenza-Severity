@@ -11,7 +11,7 @@ Young_Bounds = [[50, 200], [5e-8, 5e-7], [9e-7, 3e-6], [100,300], [1e5, 4.98e5],
 
 Aged_Bounds = [[50, 200], [5e-8, 5e-7], [9e-7, 3e-6], [100,300], [1e5, 4.98e5], [8e2, 1e3], [1e-2,1], [2.48e3, 2.48e3], [1e-2, 5e-1], [1e-3, 5e-1], [1,150], [1e-4, 3.0e-4], [300,550], [1.1e5, 6e7], [2,2], [20,20], [2.58e5, 2.58e5], [.2, .2], [.012, .012], [1.85e-5, 1.85e-5],[5729, 5729], [.01, .5], [.01, .5] , [110, 110]]
 
-def M2(y,t, kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw):
+def M2(y,t, kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw):
     U, I, V, M, E, F, T, W = y
 
     sum1 = T  + V/(a+V)
@@ -22,7 +22,7 @@ def M2(y,t, kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c
     dV = p*I*(1-R) - c*V
     dM = bm*(I)/(km +I) -dm*(M-Sm)
     dE = Se+ r*E*V/(ke+V) - de*E
-    dF = q*I +qm*M -df*F
+    dF = q1*I +q2*M -df*F
     dT = bt1*M*sum1- dt*(T - bt2*M)
     dW = 100*e*(1-X) - dw*W
     dydt = [dU, dI, dV, dM, dE, dF, dT, dW]
@@ -31,11 +31,11 @@ def M2(y,t, kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c
 
 #definig responses of interest
 def model_viral_time(x, times, step_res, Y0, threshold = 10):
-    kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
+    kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
     
     t = np.linspace(0, times, times*step_res+1)  
     
-    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
+    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
 
     valid_indices = np.where(model[:,2] > threshold)
 
@@ -45,11 +45,11 @@ def model_viral_time(x, times, step_res, Y0, threshold = 10):
 
 def model_time_peak_inflammation(x, times, step_res, Y0, threshold = 0):
     
-    kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
+    kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
 
     t = np.linspace(0, times, times*step_res+1) 
     
-    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
+    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
 
     valid_indices = np.where(model[:,6] > threshold)
 
@@ -66,11 +66,11 @@ def model_time_peak_inflammation(x, times, step_res, Y0, threshold = 0):
     return max_day 
 def model_peak_inflammation(x, times, step_res, Y0,  threshold = 0):
     
-    kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
+    kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
   
     t = np.linspace(0, times, times*step_res+1)  
     
-    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
+    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
 
     valid_indices = np.where(model[:,6] > threshold)
 
@@ -88,11 +88,11 @@ def model_peak_inflammation(x, times, step_res, Y0,  threshold = 0):
     max_day = max_temp
     return model[max_day,6]
 def model_weight_minimum_day(x, times, step_res ,Y0 ):
-    kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
+    kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
     
     t = np.linspace(0, times, times*step_res+1)  
     
-    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
+    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
 
     min_day = t[0]
 
@@ -107,11 +107,11 @@ def model_weight_minimum_day(x, times, step_res ,Y0 ):
     min_day = t[min_temp]
     return min_day 
 def model_weight_minimum(x, times, step_res, Y0):
-    kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
+    kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw  = x
     
     t = np.linspace(0, times, times*step_res+1) 
     
-    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q, qm, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
+    model = odeint(M2, Y0, t, args = (kf, beta, delta_2, p, bm, km, r, ke, q1, q2, df, bt1, dt ,a, delta, c, Sm, dm, de, bt2,  Se, e, dw, kw))
 
 
     test = np.arange(1, times*step_res+1, 1) #same length but integers so it will go through each solution at time points
