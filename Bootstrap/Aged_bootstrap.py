@@ -75,7 +75,7 @@ def CostFunction(params, ODE_model, init_cond, obs_data, sample_times, unique_ti
         freq = Counter(sample_times[i])
         timeFreqs.append(freq)
 
-    # This line counts the number of sample times for each unique time so the correct RMSLE is calculated using the right days
+    # This line counts the number of sample times for each unique time so the correct RMSE is calculated using the right days
     mapTimeFreqs = [np.array([timeFreqs[i][time] for time in sample_times[i]]) for i in range(n_obs_ODE)]
 
     # This line adds a small epsilon so that log_10(0) isn't an issue
@@ -84,23 +84,23 @@ def CostFunction(params, ODE_model, init_cond, obs_data, sample_times, unique_ti
     # This line ensures mapped ODE outputs aren't log_10(0)
     map_obs_data = [np.maximum(map_obs_data[i], eps) for i in range(n_obs_ODE)]
 
-    # This line calculates all individual RMSLE (root mean squared log error) for each ODE solution
-    RMSLEs = []
+    # This line calculates all individual RMSE (root mean squared log error) for each ODE solution
+    RMSEs = []
     for i in range(n_obs_ODE):
        if np.any(ODEsolution[11:,0] > threshold): #threshold consistent with differenttial evolution
-           rmsle_i  = 1000
+           rmse_i  = 1000
        else:
-           rmsle_i = (np.sqrt(np.sum((((map_obs_data[i]) - (obs_data[i]))**2)/mapTimeFreqs[i])))/(np.max(obs_data[i]) - np.min(obs_data[i]))
+           rmse_i = (np.sqrt(np.sum((((map_obs_data[i]) - (obs_data[i]))**2)/mapTimeFreqs[i])))/(np.max(obs_data[i]) - np.min(obs_data[i]))
             
-       RMSLEs.append(rmsle_i)
+       RMSEs.append(rmse_i)
 
 
-    Total_RMSLE = sum(RMSLEs)
+    Total_RMSE = sum(RMSEs)
     
         
-    return Total_RMSLE
+    return Total_RMSE
     
-def boot_run(b, ODE_model, init_cond, obs_data, sample_times, unique_times, obs_idx, bounds, maxiter, tol, rmsle_return):
+def boot_run(b, ODE_model, init_cond, obs_data, sample_times, unique_times, obs_idx, bounds, maxiter, tol, rmse_return):
 
     # These lines create empty lists to store the bootstrap samples in for running in DE
     obs_b = []
@@ -133,14 +133,14 @@ def boot_run(b, ODE_model, init_cond, obs_data, sample_times, unique_times, obs_
 
     return optimized_b.x
 
-def DE_Generalized(ODE_model, init_cond, obs_data, sample_times, unique_times, bounds, n_boot=0, n_jobs=1, obs_idx=None, rmsle_return=False, maxiter=10000, tol=1e-5, plot_cost_hist=False, show_usage=False):
+def DE_Generalized(ODE_model, init_cond, obs_data, sample_times, unique_times, bounds, n_boot=0, n_jobs=1, obs_idx=None, rmse_return=False, maxiter=10000, tol=1e-5, plot_cost_hist=False, show_usage=False):
 
 
     
         # These lines set up the bootstrapping by creating empty lists and calculating the number of parameters we want to estimate
     bootstrap_loop_results = Parallel(n_jobs=n_jobs, verbose=10)(
         delayed(boot_run)(b, ODE_model, init_cond, obs_data, sample_times,
-                              unique_times, obs_idx, bounds, maxiter, tol, rmsle_return)
+                              unique_times, obs_idx, bounds, maxiter, tol, rmse_return)
         for b in range(n_boot))
 
         # These lines specify the number of parameters that are being estimated and how many bootstrap estimates of each parameter there are (for storing)
@@ -292,19 +292,19 @@ output_VI = DE_Generalized(ODE_model,                            # ODE model
                                   n_boot=400,                          # Number of bootstraps-never sure I'm doing enough
                                   n_jobs=os.cpu_count() ,          # Number of CPU processors to use for bootstraps
                                   obs_idx=[0,1,2,3,4,5], #tells you which    # Parameter transformations
-                                  rmsle_return=True,                  # Return total and individual RMSLEs
+                                  rmse_return=True,                  # Return total and individual RMSEs
                                   maxiter=9000,                      # Iterations
                                   tol=1e-5,                           # Error tolerance
                                   plot_cost_hist=False,                # Plots cost hist               # Provides names for each ODE equation
                                   show_usage=False)   
 VI_results = DE_Results(output_VI, ODE_model,Y0, unique_times, bounds, # Parameter transformations
-                               param_names= ['kf','beta', 'delta_2', 'p', 'bm', 'km',  'r' ,  'q1', 'q2', 'df',  'bt1',  'dt', 'a', 'e','dw'],              # Parameter names
+                               param_names= ['k_F','beta', 'delta_{I_2}', 'p', 'b_M', 'k_M',  'r' ,  'q_{F_1}', 'q_{F_2}', 'd_F',  'b_{T_1}',  'd_T', 'a', 'e','d_W'],              # Parameter names
                                show_usage=False)  
 
 
 param_table = pd.DataFrame(VI_results['Parameter Table'])
 
 param_range = pd.DataFrame(VI_results["Bootstrap ODE Parameter Estimates"])
-param_range.columns = ['kf','beta', 'delta_2', 'p', 'bm', 'km',  'r' ,  'q1', 'q2', 'df',  'bt1',  'dt', 'a', 'e','dw']  
+param_range.columns = ['k_F','beta', 'delta_{I_2}', 'p', 'b_M', 'k_M',  'r' ,  'q_{F_1}', 'q_{F_2}', 'd_F',  'b_{T_1}',  'd_T', 'a', 'e','d_W']  
 param_range.to_csv('aged_param_result.csv', index= False)
 param_table.to_csv('aged_CI.csv', index = False)
