@@ -6,7 +6,7 @@ The file labeled "AIC" includes the needed code to generate the AIC values prese
 
 Both data sets that the models were fit to are available in "data" directory.
 
-The code to run bootstrapping on the model iM3 with wM2, as was presented in the manuscript, is available in the 'Bootstrap" directory.
+The code to run bootstrapping on the model iM3 with wM2, as was presented in the manuscript, is available in the 'Bootstrap" file.
 
 "Model-Fitting" contains the needed code to run parameter fitting for all of the models for both age groups, both in the manuscript and in supplemental material.
 
