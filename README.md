@@ -1,4 +1,4 @@
-# Linking-Infection-Immunity-and-Symptoms-for-Age-Dependent-Influenza-Severity
+# Beyond Viral Load: A Mechanistic Model of Virus–Immune Dynamics and Age-Dependent Influenza Severity
 
 This repository contains the code and supplemental material for the manuscript "Linking Infection, Immunity, and Symptoms for Age-Dependent Influenza Severity".
 
