@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using the metadata below."
+type: software
+title: "Code for: Beyond Viral Load: A Mechanistic Model of Virus-Immune Dynamics and Age-Dependent Influenza Severity"
+authors:
+  - family-names: "Johnson"
+    given-names: "Reagan R."
+    affiliation: "Department of Mathematics and Statistical Science, University of Idaho, Moscow, Idaho, USA"
+  - family-names: "Neujahr"
+    given-names: "Havilah"
+    affiliation: "Department of Mathematics and Statistical Science, University of Idaho, Moscow, Idaho, USA"
+  - family-names: "Blanco-Rodriguez"
+    given-names: "Rodolfo"
+    affiliation: "Department of Mathematics and Statistical Science, University of Idaho, Moscow, Idaho, USA"
+  - family-names: "Hernandez-Vargas"
+    given-names: "Esteban A."
+    email: "esteban@uidaho.edu"
+    affiliation: "Department of Mathematics and Statistical Science, University of Idaho, Moscow, Idaho, USA"
+repository-code: "https://github.com/systemsmedicine/IIS-flu-age"
+# doi: "10.5281/zenodo.XXXXXXX"                                 # TODO: Zenodo DOI (after upload)
+license: MIT
+version: "1.0.0"                                                # TODO: must match the release tag
+date-released: "2026-12-16"                                     # TODO: date of the release
+keywords:
+  - influenza
+  - mathematical modeling
+  - virus-immune dynamics
+  - age-dependent severity
+preferred-citation:
+  type: article
+  title: "Beyond Viral Load: A Mechanistic Model of Virus-Immune Dynamics and Age-Dependent Influenza Severity"
+  authors:
+    - family-names: "Johnson"
+      given-names: "Reagan R."
+    - family-names: "Neujahr"
+      given-names: "Havilah"
+    - family-names: "Blanco-Rodriguez"
+      given-names: "Rodolfo"
+    - family-names: "Hernandez-Vargas"
+      given-names: "Esteban A."
+  # journal: "JOURNAL NAME"                                     # TODO: add when known
+  # year: 2027                                                  # TODO
+  # doi: "10.XXXX/XXXXX"                                        # TODO: add when the journal assigns it
